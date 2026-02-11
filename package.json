@@ -1,0 +1,53 @@
+{
+  "name": "@grosh/the-fellowship",
+  "version": "0.1.0",
+  "description": "Configuration and orchestration system for Grosh TUI",
+  "main": "./dist/index.js",
+  "bin": {
+    "the-fellowship": "./dist/cli.js"
+  },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./config": {
+      "types": "./dist/config/index.d.ts",
+      "import": "./dist/config/index.js"
+    },
+    "./datasources": {
+      "types": "./dist/datasources/index.d.ts",
+      "import": "./dist/datasources/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "config",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "tsx watch src/cli.ts",
+    "build": "tsc && bun build src/cli.ts --outdir dist --target bun --minify",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "test": "bun test",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@grosh/tui": "workspace:*",
+    "@grosh/types": "workspace:*",
+    "yaml": "^2.4.5",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.0.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.7.0",
+    "tsx": "^4.9.0"
+  },
+  "engines": {
+    "bun": "^1.0.0",
+    "node": ">=18.0.0"
+  }
+}

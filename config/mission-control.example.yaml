@@ -1,0 +1,78 @@
+# Mission Control Configuration Example
+# Copy this to mission-control.yaml and customize for your environment
+
+# Theme configuration
+theme:
+  colors:
+    primary: '#00ff00'      # Bright green
+    secondary: '#00ccff'    # Cyan
+    accent: '#ff00ff'       # Magenta
+    background: '#000000'   # Black
+    foreground: '#00ff00'   # Green text
+    error: '#ff0000'        # Red
+    warning: '#ffaa00'      # Orange
+    success: '#00ff00'      # Green
+
+# Layout configuration
+layout:
+  grid:
+    width: 120
+    height: 40
+  widgets:
+    - id: metrics
+      type: metrics
+      position:
+        row: 0
+        col: 0
+        height: 10
+        width: 60
+    - id: services
+      type: services
+      position:
+        row: 0
+        col: 60
+        height: 10
+        width: 60
+    - id: alerts
+      type: alerts
+      position:
+        row: 10
+        col: 0
+        height: 30
+        width: 120
+
+# Data sources
+dataSources:
+  system:
+    type: local
+    interval: 1000
+    command: 'ps aux | head -20'
+    parser: custom
+  
+  remote_api:
+    type: remote
+    interval: 5000
+    url: 'http://localhost:3000/api/metrics'
+    parser: json
+
+# Services to monitor
+services:
+  clawdbot:
+    name: Clawdbot
+    healthCheck:
+      endpoint: 'http://localhost:3001/health'
+      interval: 5000
+      timeout: 5000
+    restartPolicy:
+      maxRetries: 3
+      backoffMs: 1000
+
+  api_server:
+    name: API Server
+    healthCheck:
+      endpoint: 'http://localhost:3000/health'
+      interval: 5000
+      timeout: 5000
+
+# Plugins (optional)
+plugins: []
